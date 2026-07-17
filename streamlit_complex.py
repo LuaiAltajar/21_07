@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS raport (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user TEXT,
     valoare INTEGER,
-    categorie TEXT
+    categorie TEXT,
     data DATE
 )
 ''')
