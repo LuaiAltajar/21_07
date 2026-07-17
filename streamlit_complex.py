@@ -6,7 +6,7 @@ import datetime
 
 conn = sqlite3.connect('users_data.db')
 cursor = conn.cursor()
-data_curenta = datetime.date.today().isoformat()
+
  
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS users (
@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS raport (
     user TEXT,
     valoare INTEGER,
     categorie TEXT
+    data DATE
 )
 ''')
 conn.commit()
@@ -71,6 +72,7 @@ if 'user' in st.session_state:
     val = st.number_input("Introdu valoare")
     cat = st.selectbox("Categorie", ["Alimente", "Transport", "Distractie"])
     if st.button(":inbox_tray: Salveaza"):
+        data_curenta = datetime.date.today().isoformat()
         cursor.execute("INSERT INTO raport (user, valoare, categorie, data) VALUES (?, ?, ?, ?)", (user, val, cat, data_curenta))
         conn.commit()
         st.success("Date salvate!")
@@ -79,6 +81,14 @@ if 'user' in st.session_state:
     st.subheader(":mag: Istoric cheltuieli")
     df = pd.read_sql_query("SELECT * FROM raport WHERE user=?", conn, params=(user,))
     st.dataframe(df)
+
+    if not df.empty:
+        df['data'] = pd.to_datetime(df['data'])
+        ani_disponibili = sorted(df['data'].dt.year.unique())
+        an = st.sidebar.selectbox("Filtreaza An", ani_disponibili)
+        luni_disponibile = sorted(df[df['data'].dt.year == an]['data'].dt.month.unique())
+        luna = st.sidebar.selectbox("Filtreaza Luna", luni_disponibile)
+        df = df[(df['data'].dt.year == an) & (df['data'].dt.month == luna)]
 
     # Grafic
     if not df.empty:
