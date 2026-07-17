@@ -95,7 +95,7 @@ if 'user' in st.session_state:
     id_de_sters = st.number_input("Introdu Id-ul liniei pentru stergere", min_value=1, step=1)
     if st.button("Stergere inregistrarea"):
         cursor.execute("DELETE FROM raport WHERE id=? AND user=?", (id_de_sters,user))
-        conn.comit()
+        conn.commit()
         st.rerun()
 
     # Grafic
