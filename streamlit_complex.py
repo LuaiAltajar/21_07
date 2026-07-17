@@ -57,6 +57,7 @@ def login_user(username, password):
 
 import streamlit as st
 import pandas as pd
+import matplotlib.pyplot as plt
 
 st.title("Sistem securizat Streamlit + SQLite")
 
@@ -100,7 +101,7 @@ if 'user' in st.session_state:
 
     # Grafic
     if not df.empty:
-        import matplotlib.pyplot as plt
+        
         fig, ax = plt.subplots()
         df.groupby('categorie')['valoare'].sum().plot(kind='bar', ax=ax)
         st.pyplot(fig)
