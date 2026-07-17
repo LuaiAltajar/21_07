@@ -2,9 +2,11 @@ import sqlite3
 import hashlib
 import os
 import hmac
+import datetime
 
 conn = sqlite3.connect('users_data.db')
 cursor = conn.cursor()
+data_curenta = datetime.date.today().isoformat()
  
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS users (
@@ -69,7 +71,7 @@ if 'user' in st.session_state:
     val = st.number_input("Introdu valoare")
     cat = st.selectbox("Categorie", ["Alimente", "Transport", "Distractie"])
     if st.button(":inbox_tray: Salveaza"):
-        cursor.execute("INSERT INTO raport (user, valoare, categorie) VALUES (?, ?, ?)", (user, val, cat))
+        cursor.execute("INSERT INTO raport (user, valoare, categorie, data) VALUES (?, ?, ?, ?)", (user, val, cat, data_curenta))
         conn.commit()
         st.success("Date salvate!")
 
