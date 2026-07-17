@@ -90,6 +90,14 @@ if 'user' in st.session_state:
         luna = st.sidebar.selectbox("Filtreaza Luna", luni_disponibile)
         df = df[(df['data'].dt.year == an) & (df['data'].dt.month == luna)]
 
+
+    st.subheader("Stergere inregistrare")
+    id_de_sters = st.number_input("Introdu Id-ul liniei pentru stergere", min_value=1, step=1)
+    if st.button("Stergere inregistrarea"):
+        cursor.execute("DELETE FROM raport WHERE id=? AND user=?", (id_de_sters,user))
+        conn.comit()
+        st.rerun()
+
     # Grafic
     if not df.empty:
         import matplotlib.pyplot as plt
